@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Receptionist Dashboard - Apollo Hospital</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        body {
+            background: #e0eafc url('images/rece.jpeg') no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .dashboard-card {
+            background: rgba(255,255,255,0.95);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(44, 62, 80, 0.10);
+            padding: 2rem;
+            max-width: 500px;
+            width: 100%;
+        }
+        .option-btns {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        .option-btns .btn {
+            min-width: 220px;
+            font-size: 1.1rem;
+            padding: 0.75rem 1.5rem;
+        }
+        .hide {
+            display: none !important;
+        }
+        .logout-btn {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            background-color: #dc3545 !important; /* Bootstrap danger color */
+            color: #fff !important;
+            border: none;
+            box-shadow: 0 2px 8px rgba(44,62,80,0.10);
+        }
+        .logout-btn:hover {
+            background-color: #b02a37 !important;
+            color: #fff !important;
+        }
+        @media (max-width: 600px) {
+            .dashboard-card {
+                padding: 1rem;
+                max-width: 98vw;
+            }
+            .option-btns .btn {
+                min-width: 100%;
+                font-size: 1rem;
+                padding: 0.5rem 1rem;
+            }
+        }
+        .dashboard-card{
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 2rem;
+            background: rgba(194, 191, 191, 0.8);
+            }
+    </style>
+</head>
+<body>
+    <div class="container position-relative d-flex justify-content-center align-items-center" style="min-height: 100vh;">
+        <button class="btn btn-outline-danger logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        <div class="dashboard-card mx-auto">
+            <div class="d-flex flex-column align-items-center mb-4">
+                <img src="images/apollo-logo.svg" alt="Apollo Hospital Logo" height="50" class="mb-2">
+                <h2 class="mb-0">Receptionist Dashboard</h2>
+            </div>
+            <div class="option-btns">
+                <button class="btn btn-primary" id="showAdd"><i class="fas fa-user-plus"></i> Add Patient</button>
+                <button class="btn btn-success" id="showList"><i class="fas fa-list"></i> List Patients</button>
+                <button class="btn btn-info" id="showView"><i class="fas fa-search"></i> View Patient</button>
+            </div>
+            <!-- Add Patient Section -->
+            <div id="addSection" class="hide">
+                <form id="addPatientForm" class="row g-3 justify-content-center">
+                    <div class="col-md-6">
+                        <label for="patientName" class="form-label">Patient Name</label>
+                        <input type="text" class="form-control" id="patientName" required>
+                    </div>
+                    <div class="col-md-3">
+                        <label for="patientAge" class="form-label">Age</label>
+                        <input type="number" class="form-control" id="patientAge" min="0" max="120" required>
+                    </div>
+                    <div class="col-md-3">
+                        <label for="patientGender" class="form-label">Gender</label>
+                        <select class="form-select" id="patientGender" required>
+                            <option value="">Select</option>
+                            <option>Male</option>
+                            <option>Female</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="patientContact" class="form-label">Contact</label>
+                        <input type="text" class="form-control" id="patientContact" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="patientAddress" class="form-label">Address</label>
+                        <input type="text" class="form-control" id="patientAddress" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="patientBloodGroup" class="form-label">Blood Group</label>
+                        <select class="form-select" id="patientBloodGroup" required>
+                            <option value="">Select</option>
+                            <option>A+</option>
+                            <option>A-</option>
+                            <option>B+</option>
+                            <option>B-</option>
+                            <option>O+</option>
+                            <option>O-</option>
+                            <option>AB+</option>
+                            <option>AB-</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="patientDepartment" class="form-label">Department</label>
+                        <select class="form-select" id="patientDepartment" required>
+                            <option value="">Select</option>
+                            <option>General Medicine</option>
+                            <option>Pediatrics</option>
+                            <option>Orthopedics</option>
+                            <option>Cardiology</option>
+                            <option>Neurology</option>
+                            <option>Gynecology</option>
+                            <option>ENT</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div class="col-12">
+                        <button type="submit" class="btn btn-primary"><i class="fas fa-plus"></i> Add Patient</button>
+                    </div>
+                </form>
+            </div>
+            <!-- List Patients Section -->
+            <div id="listSection" class="hide">
+                <div id="patientsList"></div>
+            </div>
+            <!-- View Patient Section -->
+            <div id="viewSection" class="hide">
+                <form id="viewPatientForm" class="row g-3 mb-3 justify-content-center">
+                    <div class="col-md-6">
+                        <label for="viewPatientName" class="form-label">Enter Patient Name</label>
+                        <input type="text" class="form-control" id="viewPatientName" required>
+                    </div>
+                    <div class="col-12">
+                        <button type="submit" class="btn btn-info"><i class="fas fa-search"></i> View Patient</button>
+                    </div>
+                </form>
+                <div id="viewPatientResult"></div>
+            </div>
+        </div>
+    </div>
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Section toggling
+        document.getElementById('showAdd').onclick = function() {
+            document.getElementById('addSection').classList.remove('hide');
+            document.getElementById('listSection').classList.add('hide');
+            document.getElementById('viewSection').classList.add('hide');
+        };
+        document.getElementById('showList').onclick = function() {
+            document.getElementById('addSection').classList.add('hide');
+            document.getElementById('listSection').classList.remove('hide');
+            document.getElementById('viewSection').classList.add('hide');
+        };
+        document.getElementById('showView').onclick = function() {
+            document.getElementById('addSection').classList.add('hide');
+            document.getElementById('listSection').classList.add('hide');
+            document.getElementById('viewSection').classList.remove('hide');
+        };
+
+        // Store patients in memory for demo
+        let patients = [];
+
+        // Add Patient
+        document.getElementById('addPatientForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('patientName').value;
+            const age = document.getElementById('patientAge').value;
+            const gender = document.getElementById('patientGender').value;
+            const contact = document.getElementById('patientContact').value;
+            const address = document.getElementById('patientAddress').value;
+            const bloodGroup = document.getElementById('patientBloodGroup').value;
+            const department = document.getElementById('patientDepartment').value;
+            patients.push({ name, age, gender, contact, address, bloodGroup, department });
+            this.reset();
+            updatePatientsTable();
+            alert('Patient added successfully!');
+        });
+
+        // List Patients (line by line)
+        function updatePatientsTable() {
+            const listDiv = document.getElementById('patientsList');
+            if (patients.length === 0) {
+                listDiv.innerHTML = '<div class="alert alert-warning">No patients added yet.</div>';
+                return;
+            }
+            listDiv.innerHTML = '';
+            patients.forEach((p, i) => {
+                listDiv.innerHTML += `
+                    <div class="card mb-2">
+                        <div class="card-body">
+                            <strong>#${i + 1}</strong><br>
+                            <strong>Name:</strong> ${p.name}<br>
+                            <strong>Age:</strong> ${p.age}<br>
+                            <strong>Gender:</strong> ${p.gender}<br>
+                            <strong>Contact:</strong> ${p.contact}<br>
+                            <strong>Blood Group:</strong> ${p.bloodGroup}<br>
+                            <strong>Department:</strong> ${p.department}<br>
+                            <button class="btn btn-sm btn-info mt-2" onclick="viewPatientByIndex(${i})"><i class="fas fa-eye"></i> View</button>
+                            <button class="btn btn-sm btn-danger mt-2" onclick="deletePatient(${i})"><i class="fas fa-trash"></i> Delete</button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // View Patient by Name
+        document.getElementById('viewPatientForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('viewPatientName').value.trim().toLowerCase();
+            const patient = patients.find(p => p.name.trim().toLowerCase() === name);
+            showPatientResult(patient);
+        });
+
+        // View Patient by Index (from list)
+        window.viewPatientByIndex = function(index) {
+            showPatientResult(patients[index]);
+            document.getElementById('showView').click();
+        }
+
+        // Delete Patient
+        window.deletePatient = function(index) {
+            if (confirm('Are you sure you want to delete this patient?')) {
+                patients.splice(index, 1);
+                updatePatientsTable();
+                document.getElementById('viewPatientResult').innerHTML = '';
+            }
+        }
+
+        // Show Patient Result
+        function showPatientResult(patient) {
+            const resultDiv = document.getElementById('viewPatientResult');
+            if (patient) {
+                resultDiv.innerHTML = `
+                    <div class="card mt-2">
+                        <div class="card-body">
+                            <h5 class="card-title">${patient.name}</h5>
+                            <p class="card-text"><strong>Age:</strong> ${patient.age}</p>
+                            <p class="card-text"><strong>Gender:</strong> ${patient.gender}</p>
+                            <p class="card-text"><strong>Contact:</strong> ${patient.contact}</p>
+                            <p class="card-text"><strong>Address:</strong> ${patient.address}</p>
+                            <p class="card-text"><strong>Blood Group:</strong> ${patient.bloodGroup}</p>
+                            <p class="card-text"><strong>Department:</strong> ${patient.department}</p>
+                        </div>
+                    </div>
+                `;
+            } else {
+                resultDiv.innerHTML = `<div class="alert alert-danger mt-2">Patient not found.</div>`;
+            }
+        }
+
+        // Logout function
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                window.location.href = "rolelogin.html";
+            }
+        }
+    </script>
+</body>
+</html>

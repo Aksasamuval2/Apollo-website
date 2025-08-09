@@ -1,0 +1,281 @@
+/* ========== General Reset ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; 
+    font-family: 'Poppins', sans-serif; 
+    text-decoration: none;
+}
+html {
+    scroll-behavior: smooth;
+}
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: lightblue
+}
+
+/* ========== Video Background ========== */
+.video {
+    position: fixed;
+    top: 0;
+    left: 0;
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    filter: brightness(70%);
+}
+
+/* ========== Header ========== */
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 10px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.header .logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #432b8a;
+    text-decoration: none;
+}
+.header .logo i {
+    color: #ff4d4d;
+    margin-right: 5px;
+}
+.navbar a {
+    color: #333;
+    font-weight: 500;
+    margin: 0 10px;
+    transition: 0.3s;
+}
+.navbar a:hover {
+    color: #4b2b8a;
+}
+#menu-btn {
+    display: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+/* ========== Home Section ========== */
+.home {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    min-height: 100vh;
+    padding: 60px 5%;
+    color: white;
+}
+.home .image img {
+    max-width: 100%;
+}
+.home .content {
+    max-width: 500px;
+}
+.home h3 {
+    font-size: 2.5rem;
+    font-weight: bold;
+}
+.home p {
+    margin: 20px 0;
+    font-size: 1.1rem;
+}
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background: #3b2b8a;
+    color: white;
+    text-decoration: none;
+    border-radius: 25px;
+    transition: 0.3s;
+}
+.btn:hover {
+    background: #2c256d;
+}
+
+/* ========== Icons Section ========== */
+.icons-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    padding: 50px 5%;
+    
+}
+.icons {
+    background: white;
+    text-align: center;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 40px;
+    border-radius: 15px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    color: #ffffff;
+    text-align: center;
+    transition: transform 0.3s;
+}
+.icons i {
+    font-size: 2rem;
+    color: #402b8a;
+    margin-bottom: 10px;
+}
+.icons:hover {
+    transform: translateY(-5px);
+    
+}
+
+/* ========== Section Headings ========== */
+.heading {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 40px;
+}
+.heading span {
+    color: #612b8a;
+}
+
+/* ========== Services / Doctors / Reviews ========== */
+.box-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    padding: 0 5%;
+    
+}
+.box {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 40px;
+    border-radius: 15px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    color: #ffffff;
+    text-align: center;
+    transition: transform 0.3s;
+}
+.box img {
+    width: 100%;
+    border-radius: 10px;
+}
+.box:hover {
+    transform: scale(1.03);
+}
+
+/* ========== Booking Form ========== */
+.book .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px;
+    padding: 0 5%;
+}
+.book form {
+    background: rgba(255,255,255,0.08); /* very light transparent background */
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    padding: 40px;
+    color: #fff;
+    max-width: 400px;
+    width: 100%;
+    margin: auto;
+    border: none;
+}
+.book form .box {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+.book form .box,
+.book form input[type="submit"],
+.book form h3 {
+    background: transparent;
+    color: #fff;
+    border: 1px solid #fff;
+    margin-bottom: 18px;
+}
+.book form .box::placeholder {
+    color: #eee;
+    opacity: 1;
+}
+.book form input[type="submit"] {
+    background: #612b8a;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.book form input[type="submit"]:hover {
+    background: #4a2067;
+}
+
+/* ========== Footer ========== */
+.footer {
+    color: white;
+    padding: 50px 5%;
+}
+.footer h3 {
+    margin-bottom: 15px;
+}
+.footer a {
+    display: block;
+    color: black
+    margin: 5px 0;
+    text-decoration: none;
+    transition: 0.3s;
+}
+.footer a:hover {
+    color: #ffcc00;
+}
+.footer .credit {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 0.9rem;
+}
+.footer .credit a {
+    color: #ffcc00;
+    text-decoration: none;
+}
+
+/* ========== About Us Box ========== */
+.about .box {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 40px;
+    border-radius: 15px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    color: black
+    text-align: center;
+    transition: transform 0.3s;
+    margin: auto;
+}
+.about .box img {
+    width: 120px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+.about .box:hover {
+    transform: scale(1.03);
+}
+.about .text {
+    margin-top: 20px;
+    color: #333;
+}
