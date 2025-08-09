@@ -20,8 +20,8 @@ body {
     top: 0;
     left: 0;
     object-fit: cover;
-    width: 100%;
-    height: 100%;
+    width: 100vw;
+    height: 100vh;
     z-index: -1;
     filter: brightness(70%);
 }
@@ -32,10 +32,11 @@ body {
     top: 0;
     z-index: 1000;
     background: rgba(255, 255, 255, 0.9);
-    padding: 10px 5%;
+    padding: 10px 3vw;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    flex-wrap: wrap;
 }
 .header .logo {
     font-size: 1.5rem;
@@ -46,6 +47,10 @@ body {
 .header .logo i {
     color: #ff4d4d;
     margin-right: 5px;
+}
+.navbar {
+    flex-wrap: wrap;
+    gap: 16px;
 }
 .navbar a {
     color: #333;
@@ -61,21 +66,41 @@ body {
     font-size: 1.5rem;
     cursor: pointer;
 }
+@media (max-width: 700px) {
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 12px 3vw;
+    }
+    .navbar {
+        flex-direction: column;
+        width: 100%;
+        gap: 10px;
+        margin-top: 10px;
+    }
+    #menu-btn {
+        display: block;
+        margin-left: auto;
+    }
+}
 
 /* ========== Home Section ========== */
 .home {
     display: flex;
+    flex-direction: column;
     flex-wrap: wrap;
     align-items: center;
-    min-height: 100vh;
-    padding: 60px 5%;
+    padding: 40px 3vw;
+    min-height: 70vh;
     color: white;
 }
 .home .image img {
     max-width: 100%;
+    height: auto;
 }
 .home .content {
-    max-width: 500px;
+    width: 100%;
+    text-align: center;
 }
 .home h3 {
     font-size: 2.5rem;
@@ -101,15 +126,14 @@ body {
 /* ========== Icons Section ========== */
 .icons-container {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 20px;
-    padding: 50px 5%;
-    
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    padding: 30px 3vw;
 }
 .icons {
     background: white;
     text-align: center;
-    padding: 20px;
+    padding: 24px;
     border-radius: 10px;
     box-shadow: 0 4px 15px rgba(0,0,0,0.1);
     background: rgba(255, 255, 255, 0.2);
@@ -147,16 +171,15 @@ body {
 /* ========== Services / Doctors / Reviews ========== */
 .box-container {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 25px;
-    padding: 0 5%;
-    
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+    padding: 0 3vw;
 }
 .box {
     background: rgba(255, 255, 255, 0.2);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    padding: 40px;
+    padding: 24px;
     border-radius: 15px;
     width: 100%;
     max-width: 400px;
@@ -167,6 +190,7 @@ body {
 }
 .box img {
     width: 100%;
+    height: auto;
     border-radius: 10px;
 }
 .box:hover {
@@ -176,10 +200,9 @@ body {
 /* ========== Booking Form ========== */
 .book .row {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
+    flex-direction: row;
     gap: 20px;
-    padding: 0 5%;
+    padding: 0 3vw;
 }
 .book form {
     background: rgba(255,255,255,0.08); /* very light transparent background */
@@ -187,9 +210,9 @@ body {
     -webkit-backdrop-filter: blur(8px);
     border-radius: 15px;
     box-shadow: 0 4px 15px rgba(0,0,0,0.08);
-    padding: 40px;
+    padding: 24px;
     color: #fff;
-    max-width: 400px;
+    max-width: 100%;
     width: 100%;
     margin: auto;
     border: none;
@@ -209,6 +232,17 @@ body {
     border: 1px solid #fff;
     margin-bottom: 18px;
 }
+.book form h3 {
+    text-align: center;
+    font-size: 2rem;
+    font-weight: bold;
+    color: #edeaea;
+    margin-bottom: 18px;
+    letter-spacing: 1px;
+    background: transparent;
+    border: none;
+    text-shadow: 0 2px 8px rgba(44,62,80,0.12);
+}
 .book form .box::placeholder {
     color: #eee;
     opacity: 1;
@@ -223,18 +257,31 @@ body {
 .book form input[type="submit"]:hover {
     background: #4a2067;
 }
+@media (max-width: 900px) {
+    .book .row {
+        flex-direction: column;
+        align-items: center;
+    }
+    .book form {
+        width: 100%;
+        max-width: 400px;
+    }
+    .book .image {
+        margin-bottom: 20px;
+    }
+}
 
 /* ========== Footer ========== */
 .footer {
     color: white;
-    padding: 50px 5%;
+    padding: 30px 3vw;
 }
 .footer h3 {
     margin-bottom: 15px;
 }
 .footer a {
     display: block;
-    color: black
+    color: black;
     margin: 5px 0;
     text-decoration: none;
     transition: 0.3s;
@@ -251,26 +298,49 @@ body {
     color: #ffcc00;
     text-decoration: none;
 }
+.container-footer {
+    padding: 0 3vw;
+}
+.footer-row {
+    gap: 30px;
+}
+.footer-box {
+    min-width: 180px;
+    padding: 16px 10px;
+}
+@media (max-width: 700px) {
+    .footer-row {
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+    }
+    .footer-box {
+        width: 100%;
+        text-align: center;
+        min-width: unset;
+    }
+}
 
 /* ========== About Us Box ========== */
 .about .box {
     background: rgba(255, 255, 255, 0.2);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    padding: 40px;
+    padding: 24px;
     border-radius: 15px;
     width: 100%;
     max-width: 400px;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-    color: black
+    color: black;
     text-align: center;
     transition: transform 0.3s;
     margin: auto;
 }
 .about .box img {
-    width: 120px;
+    width: 100px;
+    height: auto;
     border-radius: 10px;
-    margin-bottom: 15px;
+    margin-bottom: 10px;
 }
 .about .box:hover {
     transform: scale(1.03);
@@ -278,4 +348,50 @@ body {
 .about .text {
     margin-top: 20px;
     color: #333;
+}
+
+/* ========== Responsive Container and Sections */
+body, html {
+    width: 100%;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Responsive Buttons */
+.btn, .btn-info, .btn-primary, .btn-success, .btn-danger {
+    font-size: 1rem;
+    padding: 10px 18px;
+    border-radius: 25px;
+    width: auto;
+    min-width: 120px;
+    margin: 5px 0;
+}
+@media (max-width: 500px) {
+    .btn, .btn-info, .btn-primary, .btn-success, .btn-danger {
+        font-size: 0.95rem;
+        padding: 8px 12px;
+        min-width: 100px;
+    }
+}
+
+/* Responsive Form Inputs */
+.book form .box,
+.book form input[type="submit"] {
+    font-size: 1rem;
+    padding: 10px;
+}
+@media (max-width: 500px) {
+    .book form .box,
+    .book form input[type="submit"] {
+        font-size: 0.95rem;
+        padding: 8px;
+    }
+}
+
+/* Hide scrollbars on mobile for video background */
+@media (max-width: 700px) {
+    .video {
+        width: 100vw;
+        height: 100vh;
+    }
 }
